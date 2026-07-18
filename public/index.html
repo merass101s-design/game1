@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Space Battle - معركة الفضاء</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="lobby">
+    <div class="stars-bg"></div>
+    <div class="lobby-content">
+      <h1>SPACE BATTLE</h1>
+      <p class="subtitle">معركة الفضاء - 1v1</p>
+
+      <div class="name-input">
+        <input type="text" id="playerName" placeholder="اسمك..." maxlength="12">
+      </div>
+
+      <div class="lobby-buttons">
+        <button id="btnCreate" class="btn btn-primary">أنشئ غرفة جديدة</button>
+        <div class="join-section">
+          <input type="text" id="roomCode" placeholder="كود الغرفة" maxlength="6" style="text-transform:uppercase">
+          <button id="btnJoin" class="btn btn-secondary">انضم</button>
+        </div>
+      </div>
+
+      <div id="waiting" class="hidden">
+        <div class="spinner"></div>
+        <p>كود الغرفة: <strong id="displayCode"></strong></p>
+        <p class="wait-text">في انتظار اللاعب الثاني...</p>
+        <button id="btnCopyCode" class="btn btn-small">نسخ الكود</button>
+      </div>
+
+      <div id="errorMsg" class="error hidden"></div>
+    </div>
+  </div>
+
+  <div id="gameContainer" class="hidden">
+    <div class="hud">
+      <div class="hud-left">
+        <div class="player-info p1-info">
+          <span class="p1-name">Player 1</span>
+          <div class="hp-bar"><div class="hp-fill p1-hp" id="p1hp"></div></div>
+          <span class="hp-text" id="p1hpText">100</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="cooldowns" id="playerCooldowns">
+          <div class="cd-item" id="cdShield" title="Shield (Shift)">
+            <span class="cd-icon">🛡️</span>
+            <div class="cd-overlay" id="cdShieldOverlay"></div>
+          </div>
+          <div class="cd-item" id="cdBomb" title="Bomb (Q)">
+            <span class="cd-icon">💣</span>
+            <div class="cd-overlay" id="cdBombOverlay"></div>
+          </div>
+          <div class="cd-item" id="cdSpeed" title="Speed (E)">
+            <span class="cd-icon">⚡</span>
+            <div class="cd-overlay" id="cdSpeedOverlay"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="player-info p2-info">
+          <span class="p2-name">Player 2</span>
+          <div class="hp-bar"><div class="hp-fill p2-hp" id="p2hp"></div></div>
+          <span class="hp-text" id="p2hpText">100</span>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="mobileControls" class="hidden">
+      <div class="joystick-zone" id="joystickZone">
+        <div class="joystick-base" id="joystickBase">
+          <div class="joystick-stick" id="joystickStick"></div>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button class="action-btn btn-shoot" id="btnShoot">🔥</button>
+        <button class="action-btn btn-shield" id="btnMobileShield">🛡️</button>
+        <button class="action-btn btn-bomb" id="btnMobileBomb">💣</button>
+        <button class="action-btn btn-speed" id="btnMobileSpeed">⚡</button>
+      </div>
+    </div>
+
+    <div id="gameOverlay" class="hidden">
+      <div class="overlay-content">
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayText"></p>
+        <button id="btnRespawn" class="btn btn-primary hidden">إعادة الظهور</button>
+        <button id="btnBackToLobby" class="btn btn-secondary">العودة للقائمة</button>
+      </div>
+    </div>
+
+    <div id="mobileControlsHint" class="hidden">
+      <p>لوحة التحكم تظهر تلقائياً عند اللمس</p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
